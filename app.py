@@ -11,7 +11,11 @@ import os
 load_dotenv()
 
 app = Flask(__name__)
-CORS(app)
+# CORS(app)
+CORS(app, origins=[
+    "http://localhost:5173",
+    "https://powerpulses.netlify.app/"  # ← apni actual Netlify URL daalo
+])
 
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 ARCHIVE_URL  = "https://archive-api.open-meteo.com/v1/archive"
